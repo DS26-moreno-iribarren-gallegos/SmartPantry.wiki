@@ -1,0 +1,1 @@
+Agregar: arquitectura adoptada, diagrama de componentes, diagrama de despliegue
