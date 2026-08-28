@@ -4,7 +4,7 @@ Permite que los usuarios consulten información publica de alimentos envasados, 
 
 [Modelo de Dominio](https://github.com/DS26-moreno-iribarren-gallegos/SmartPantry/wiki/Modelo-de-Dominio)
 
-[Arquitectura y Despliegue](https://github.com/DS26-moreno-iribarren-gallegos/SmartPantry/wiki/_new)
+[Arquitectura y Despliegue](https://github.com/DS26-moreno-iribarren-gallegos/SmartPantry/wiki/Arquitectura-y-Despliegue)
 
 
 
