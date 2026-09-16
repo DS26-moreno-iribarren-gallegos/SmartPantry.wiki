@@ -4,6 +4,8 @@
 
 [Editar diagrama](https://drive.google.com/file/d/1iNe9kW6m870USyMXjmlMktukvh5kyugM/view?usp=sharing)
 
+No se identificó un Domain Service necesario en este modelo inicial.
+
 **Invariantes**
 1. Solo el propietario puede modificar su despensa. Toda operacion sobre Pantry o PantryItem debe validar que el usuario que la ejecuta coincida con Pantry.ownerId.
 2. Un PantryItem no existe fuera de su Pantry. Se crea y se elimina siempre a traves del aggregate root, si se elimina la Pantry se eliminan sus items.
