@@ -1,5 +1,22 @@
 Agregar: arquitectura adoptada, diagrama de componentes, diagrama de despliegue
 
+## Monolito en capas basado en ABP Application (layered)
+- Todo el sistema se compila y se publica como un solo artefacto ejceutable. Se construye una única aplicación y se despliega una vez.
+- Internamente el sistema esta dividido en cuator capas con responsabilidades distintas, materializadas como proyectos independientes dentro de la solución.
+- Responsabilidad de cada componente:
+   * Angular: Implementa la UI. Se ejecuta en el navegador y consume la API por    metodos HTTPS
+   * HttpApi: Expone la funcionalidad como una API REST. Traduce llamadas HTTP en llamadas a la capa de la Aplicación, gestiona autenticacion y autorización.
+   * Application: Coordina los casos de uso, por ejemplo, agregar un item a la despensa, consultar productos por vencer, pidiendo datos a los repositorios.
+   * Domain: Contiene el modelo y las reglas de negocio, define las entidades, los agregados, los objetos de valor.
+   * EntityFrameworkCore: Resuelve la persistencia. Implementa las interfaces de repositorio que el dominio declara, traduce entre entidades y tablas y gestiona el mapeo, las consultas y las migraciones.
+- El sistema es un monolito modular, esta modularizado internamente pero se despliega como una sola pieza. Nada escala, actualiza o falla de forma aislada.
+Esto elimina una seria de problemas que traen los sistemas distruidos, problemas de latencia, fallos de red entre modulo, etc. Tampooco aparece la consistencia eventual, todo ocurre dentro del mismo proceso y la misma base de datos.
+
+- Desarrollar implica abrir una solucion y ejecutarla, no hace falta levantar distintos servicios ni configurar su comunicacion. La depuracion es directa.
+
+- En un monolito el riesgo es que ese tipo de atajos se acumulan, que una capa invada a otra, que alguien meta una consulta SQL dentro de la capa de la aplicacion, o pone una regla de negocio en un controlador, el proyecto compila igual y funciona igual, nadie se entera. 
+ 
+
 ```mermaid
 flowchart TD
     subgraph PRES["Capa de Presentacion"]
@@ -53,4 +70,27 @@ flowchart TD
     class DB,OFF ext
 ```
 
+## **Diagrama de Despliegue**
+```mermaid
+flowchart TD
+    subgraph CLIENTE["Dispositivo del Usuario"]
+        BROWSER["Navegador Web<br/>Angular SPA"]
+    end
+
+    subgraph APPSERVER["Servidor de Aplicacion"]
+        ABPAPP["ASP.NET Core y ABP Framework<br/>HttpApi Host Application Domain EF Core"]
+    end
+
+    subgraph DBSERVER["Servidor de Base de Datos"]
+        DBENG["SQL Server"]
+    end
+
+    subgraph EXTERNO["Sistema Externo"]
+        OFF["Open Food Facts<br/>API Publica de Productos"]
+    end
+
+    BROWSER -->|HTTPS| ABPAPP
+    ABPAPP -->|conexion de base de datos| DBENG
+    ABPAPP -->|HTTPS| OFF
+```
 [Volver al inicio](https://github.com/DS26-moreno-iribarren-gallegos/SmartPantry/wiki)
