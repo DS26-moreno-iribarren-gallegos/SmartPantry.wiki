@@ -1,6 +1,6 @@
 ## Modelo de Dominio
 
-<img width="996" height="638" alt="image" src="https://github.com/user-attachments/assets/390b072b-6344-4ce5-aee0-df80e3373aa1" />
+<img width="1102" height="434" alt="image" src="https://github.com/user-attachments/assets/c2bbe000-359e-4bd6-a5d3-238397505d55" />
 
 [Editar diagrama](https://drive.google.com/file/d/1iNe9kW6m870USyMXjmlMktukvh5kyugM/view?usp=sharing)
 
