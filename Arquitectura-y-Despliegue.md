@@ -1,5 +1,3 @@
-Agregar: arquitectura adoptada, diagrama de componentes, diagrama de despliegue
-
 ## Monolito en capas basado en ABP Application (layered)
 - Todo el sistema se compila y se publica como un solo artefacto ejceutable. Se construye una única aplicación y se despliega una vez.
 - Internamente el sistema esta dividido en cuator capas con responsabilidades distintas, materializadas como proyectos independientes dentro de la solución.
