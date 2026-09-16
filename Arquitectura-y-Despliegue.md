@@ -16,6 +16,7 @@ Esto elimina una seria de problemas que traen los sistemas distruidos, problemas
 
 - En un monolito el riesgo es que ese tipo de atajos se acumulan, que una capa invada a otra, que alguien meta una consulta SQL dentro de la capa de la aplicacion, o pone una regla de negocio en un controlador, el proyecto compila igual y funciona igual, nadie se entera. 
  
+## Diagrama UML de Componentes
 
 ```mermaid
 flowchart TD
