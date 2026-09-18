@@ -1,5 +1,5 @@
 ## Monolito en capas basado en ABP Application (layered)
-- Todo el sistema se compila y se publica como un solo artefacto ejceutable. Se construye una única aplicación y se despliega una vez.
+- Todo el sistema se compila y se publica como un solo artefacto ejecutable. Se construye una única aplicación y se despliega una vez.
 - Internamente el sistema esta dividido en cuator capas con responsabilidades distintas, materializadas como proyectos independientes dentro de la solución.
 - Responsabilidad de cada componente:
    * Angular: Implementa la UI. Se ejecuta en el navegador y consume la API por    metodos HTTPS
