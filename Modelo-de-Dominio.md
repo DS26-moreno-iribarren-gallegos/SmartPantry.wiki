@@ -1,11 +1,11 @@
-## Modelo de Dominio
-
 **Operaciones prinicipales**
 1. Buscar productos por código de barras o texto y guardarlos en el catálogo interno. 
 2. Configurar preferencias alimentarias del usuario (alérgenos e ingredientes a vigilar).
 3. Agregar un producto guardado a la despensa personal con cantidad, unidad y fecha de vencimiento. 
 4. Administrar ítems de la despensa (editar cantidad o vencimiento, marcar como consumido, eliminar o registrar notas privadas).
 5. Generar y consultar advertencias informativas por incompatibilidad alimentaria o próximos vencimientos.
+
+## Modelo de Dominio
 
 <img width="1004" height="498" alt="image" src="https://github.com/user-attachments/assets/230c3e97-5a69-4016-86c9-6a0aec7b15e4" />
 
