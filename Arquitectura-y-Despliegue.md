@@ -7,7 +7,7 @@
    * Application: Coordina los casos de uso, por ejemplo, agregar un ítem a la despensa, consultar productos por vencer, pidiendo datos a los repositorios.
    * Domain: Contiene el modelo y las reglas de negocio, define las entidades, los agregados, los objetos de valor.
    * EntityFrameworkCore: Resuelve la persistencia. Implementa las interfaces de repositorio que el dominio declara, traduce entre entidades y tablas y gestiona el mapeo, las consultas y las migraciones.
-- El sistema es un monolito modular, esta modularizado internamente pero se despliega como una sola pieza. Nada escala, actualiza o falla de forma aislada.
+- El sistema es un monolito modular, esta modularizado internamente pero se despliega como una sola pieza. Nada escala, actualiza o falla de forma aislada. La solución no implementa microservicios. Se trabaja en un único repositorio con una única pipeline.
 Esto elimina una serie de problemas que traen los sistemas distribuidos, problemas de latencia, fallos de red entre modulo, etc. Tampoco aparece la consistencia eventual, todo ocurre dentro del mismo proceso y la misma base de datos.
 
 - Desarrollar implica abrir una solución y ejecutarla, no hace falta levantar distintos servicios ni configurar su comunicación. La depuración es directa.
